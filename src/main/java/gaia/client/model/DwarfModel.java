@@ -101,7 +101,7 @@ public class DwarfModel extends EntityModel<DwarfRenderState> implements HeadedM
 		ItemStack itemstack = state.getMainHandItemStack();
 		if (state.isAggressive && (itemstack.getItem() instanceof BowItem)) {
 			holdingBow(state);
-		} else if (state.attackTime > -9990.0F) {
+		} else if (state.swingAnimation > -9990.0F) {
 			holdingMelee(state);
 		}
 
@@ -131,8 +131,8 @@ public class DwarfModel extends EntityModel<DwarfRenderState> implements HeadedM
 	}
 
 	private void holdingBow(ArmedEntityRenderState state) {
-		float f = Mth.sin(state.attackTime * (float) Math.PI);
-		float f1 = Mth.sin((1.0F - (1.0F - state.attackTime) * (1.0F - state.attackTime)) * (float) Math.PI);
+		float f = Mth.sin(state.swingAnimation * (float) Math.PI);
+		float f1 = Mth.sin((1.0F - (1.0F - state.swingAnimation) * (1.0F - state.swingAnimation)) * (float) Math.PI);
 
 		rightarm.zRot = -0.3F;
 		leftarm.zRot = 0.3F;
@@ -152,16 +152,16 @@ public class DwarfModel extends EntityModel<DwarfRenderState> implements HeadedM
 		float f6;
 		float f7;
 
-		f6 = 1.0F - state.attackTime;
+		f6 = 1.0F - state.swingAnimation;
 		f6 *= f6;
 		f6 *= f6;
 		f6 = 1.0F - f6;
 		f7 = Mth.sin(f6 * (float) Math.PI);
-		float f8 = Mth.sin(state.attackTime * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
+		float f8 = Mth.sin(state.swingAnimation * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
 
 		rightarm.xRot = (float) ((double) rightarm.xRot - ((double) f7 * 1.2D + (double) f8));
 		rightarm.xRot += (body.yRot * 2.0F);
-		rightarm.zRot = (Mth.sin(state.attackTime * (float) Math.PI) * -0.4F);
+		rightarm.zRot = (Mth.sin(state.swingAnimation * (float) Math.PI) * -0.4F);
 	}
 
 	@Override

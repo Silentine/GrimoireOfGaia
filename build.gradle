@@ -1,7 +1,7 @@
 plugins {
     id 'idea'
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.142'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
 version = "${version}"
@@ -99,9 +99,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-
     localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
 
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"

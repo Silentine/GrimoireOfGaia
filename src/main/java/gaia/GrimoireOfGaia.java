@@ -27,7 +27,7 @@ public class GrimoireOfGaia {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public GrimoireOfGaia(IEventBus eventBus, ModContainer container, Dist dist) {
-		container.registerConfig(ModConfig.Type.COMMON, GaiaConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, GaiaConfig.commonSpec);
 		eventBus.register(GaiaConfig.class);
 
 		GaiaConsumeEffects.CONSUME_EFFECT_TYPES.register(eventBus);

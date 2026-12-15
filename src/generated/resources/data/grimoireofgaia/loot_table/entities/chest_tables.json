@@ -8,7 +8,7 @@
           "value": "minecraft:chests/simple_dungeon"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "grimoireofgaia:entities/chest_tables"

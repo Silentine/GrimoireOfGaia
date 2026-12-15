@@ -13,11 +13,12 @@ description='''
 Adds mobs, monsters and monster girls.
 '''
 credits="Made possible by the combined effort of [bloodmc], [DoctorWiggles], [P3pp3rF1y] and [mrbysco] porting this mod to 1.12.2. Also thanks to Tyon2006 to allow using data from Universal Bestiary for the Patchouli book."
-logoFile="logo.png"
+iconFile="logo.png"
+bannerFile="banner.png"
 
 [[dependencies.grimoireofgaia]]
 modId="neoforge"
 type="required"
-versionRange="[26.1.0.0-alpha,)"
+versionRange="[26.3.0.0-alpha,)"
 ordering="NONE"
 side="BOTH"

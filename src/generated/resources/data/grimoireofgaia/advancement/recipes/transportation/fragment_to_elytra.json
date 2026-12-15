@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:fragment_to_elytra"
+        "recipes": "grimoireofgaia:fragment_to_elytra"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

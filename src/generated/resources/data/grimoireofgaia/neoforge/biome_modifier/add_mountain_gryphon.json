@@ -6,8 +6,11 @@
   ],
   "spawners": {
     "type": "grimoireofgaia:gryphon",
-    "maxCount": 2,
-    "minCount": 1,
+    "count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 2,
+      "min_inclusive": 1
+    },
     "weight": 100
   },
   "whitelist": [

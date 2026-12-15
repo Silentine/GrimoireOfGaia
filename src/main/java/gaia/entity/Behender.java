@@ -11,6 +11,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -185,17 +186,17 @@ public class Behender extends AbstractGaiaEntity implements RangedAttackMob {
 	private boolean teleport(double x, double y, double z) {
 		BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos(x, y, z);
 
-		while (blockpos$mutableblockpos.getY() > this.level().getMinY() && !this.level().getBlockState(blockpos$mutableblockpos).blocksMotion()) {
+		while (blockpos$mutableblockpos.getY() > this.level().getMinY() && !this.level().getBlockState(blockpos$mutableblockpos).is(BlockTags.BLOCKS_MOTION)) {
 			blockpos$mutableblockpos.move(Direction.DOWN);
 		}
 
 		BlockState blockstate = this.level().getBlockState(blockpos$mutableblockpos);
-		boolean flag = blockstate.blocksMotion();
+		boolean flag = blockstate.is(BlockTags.BLOCKS_MOTION);
 		boolean flag1 = blockstate.getFluidState().is(FluidTags.WATER);
 		if (flag && !flag1) {
 			EntityTeleportEvent.EnderEntity event = EventHooks.onEnderTeleport(this, x, y, z);
 			if (event.isCanceled()) return false;
-			boolean flag2 = this.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true);
+			boolean flag2 = this.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true, BlockTags.ENDERMAN_DOES_NOT_TELEPORT_TO);
 			if (flag2 && !this.isSilent()) {
 				this.level().playSound((Player) null, this.xo, this.yo, this.zo, GaiaSounds.BEHENDER_TELEPORT.get(), this.getSoundSource(), 1.0F, 1.0F);
 				this.playSound(GaiaSounds.BEHENDER_TELEPORT.get(), 1.0F, 1.0F);

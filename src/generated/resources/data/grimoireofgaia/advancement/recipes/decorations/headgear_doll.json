@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:headgear_doll"
+        "recipes": "grimoireofgaia:headgear_doll"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:experience_gold"
+        "recipes": "grimoireofgaia:experience_gold"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:fur_to_leather"
+        "recipes": "grimoireofgaia:fur_to_leather"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

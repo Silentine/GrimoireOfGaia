@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:pearl_block"
+        "recipes": "grimoireofgaia:pearl_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -8,7 +8,7 @@
           "value": "minecraft:entities/zombie_horse"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "grimoireofgaia:entities/horse"

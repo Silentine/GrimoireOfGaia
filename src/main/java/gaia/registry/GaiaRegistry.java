@@ -353,12 +353,12 @@ public class GaiaRegistry {
 	public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerItem("emerald_shard", Item::new);
 	public static final DeferredItem<Item> SHINY_PEARL = ITEMS.registerItem("shiny_pearl", Item::new);
 	public static final DeferredItem<FanItem> FAN = ITEMS.registerItem("fan", FanItem::new);
-	public static final DeferredItem<SoulfireItem> SOULFIRE = ITEMS.registerItem("soulfire", SoulfireItem::new);
+	public static final DeferredItem<SoulfireItem> SOULFIRE = ITEMS.registerItem("soulfire", SoulfireItem::new, properties -> properties.cookingFuel(GaiaIntProviders.COOKING_TIME_SOULFIRE));
 	public static final DeferredItem<FireFanItem> FAN_FIRE = ITEMS.registerItem("fan_fire", (properties) -> new FireFanItem(properties.attributes(IceFanItem.createAttributes(7))));
 	public static final DeferredItem<IceFanItem> FAN_ICE = ITEMS.registerItem("fan_ice", (properties) -> new IceFanItem(properties.attributes(IceFanItem.createAttributes(0))));
-	public static final DeferredItem<FireshardItem> FIRESHARD = ITEMS.registerItem("fireshard", FireshardItem::new);
+	public static final DeferredItem<FireshardItem> FIRESHARD = ITEMS.registerItem("fireshard", FireshardItem::new, properties -> properties.cookingFuel(GaiaIntProviders.COOKING_TIME_FIRESHARD));
 	public static final DeferredItem<Item> FUR = ITEMS.registerItem("fur", Item::new);
-	public static final DeferredItem<GigaGearItem> GIGA_GEAR = ITEMS.registerItem("giga_gear", (properties) -> new GigaGearItem(properties.stacksTo(1).rarity(Rarity.EPIC)));
+	public static final DeferredItem<GigaGearItem> GIGA_GEAR = ITEMS.registerItem("giga_gear", (properties) -> new GigaGearItem(properties.stacksTo(1).rarity(Rarity.EPIC).cookingFuel(GaiaIntProviders.COOKING_TIME_GIGA_GEAR)));
 	public static final DeferredItem<XPEdibleItem> GOLDEN_APPLE_PIE = ITEMS.registerItem("golden_apple_pie", (properties) -> new XPEdibleItem(properties.stacksTo(1).food(GaiaFoods.GOLDEN_APPLY_PIE, GaiaFoods.GOLDEN_APPLY_PIE_CONSUMABLE).rarity(Rarity.RARE), (rand) -> rand.nextInt(32) + 16));
 	public static final DeferredItem<EdibleEffectItem> GOLDEN_APPLE_PIE_SLICE = ITEMS.registerItem("golden_apple_pie_slice", (properties) -> new EdibleEffectItem(properties.stacksTo(64).food(GaiaFoods.GOLDEN_APPLY_PIE_SLICE, GaiaFoods.GOLDEN_APPLY_PIE_SLICE_CONSUMABLE).rarity(Rarity.UNCOMMON)));
 	public static final DeferredItem<MandrakeItem> MANDRAKE = ITEMS.registerItem("mandrake", (properties) -> new MandrakeItem(properties.stacksTo(16).food(GaiaFoods.MANDRAKE, GaiaFoods.MANDRAKE_CONSUMABLE).rarity(Rarity.UNCOMMON)));
@@ -386,7 +386,7 @@ public class GaiaRegistry {
 	public static final DeferredItem<MonsterFeedItem> MONSTER_FEED = ITEMS.registerItem("monster_feed", (properties) -> new MonsterFeedItem(properties.stacksTo(4).food(GaiaFoods.MONSTER_FEED)));
 	public static final DeferredItem<MonsterFeedItem> PREMIUM_MONSTER_FEED = ITEMS.registerItem("premium_monster_feed", (properties) -> new MonsterFeedItem(properties.stacksTo(1).food(GaiaFoods.PREMIUM_MONSTER_FEED)));
 	public static final DeferredItem<EdibleEffectItem> ROTTEN_HEART = ITEMS.registerItem("rotten_heart", (properties) -> new EdibleEffectItem(properties.food(GaiaFoods.ROTTEN_HEART, GaiaFoods.ROTTEN_HEART_CONSUMABLE).stacksTo(1)));
-	public static final DeferredItem<FuelItem> STONE_COAL = ITEMS.registerItem("stone_coal", FuelItem::new);
+	public static final DeferredItem<FuelItem> STONE_COAL = ITEMS.registerItem("stone_coal", FuelItem::new, properties -> properties.cookingFuel(GaiaIntProviders.COOKING_TIME_STONE_COAL));
 	public static final DeferredItem<Item> TAPROOT = ITEMS.registerSimpleItem("taproot", (properties) -> properties.food(GaiaFoods.TAPROOT, GaiaFoods.TAPROOT_CONSUMABLE));
 	public static final DeferredItem<SummonStaffItem> ZOMBIE_STAFF = ITEMS.registerItem("zombie_staff", (properties) -> new SummonStaffItem(properties.rarity(Rarity.RARE).durability(10), () -> EntityTypes.ZOMBIE, Items.ROTTEN_FLESH));
 	public static final DeferredItem<SummonStaffItem> SKELETON_STAFF = ITEMS.registerItem("skeleton_staff", (properties) -> new SummonStaffItem(properties.rarity(Rarity.RARE).durability(10), () -> EntityTypes.SKELETON, Items.BONE));
@@ -402,7 +402,7 @@ public class GaiaRegistry {
 	public static final DeferredItem<EdibleEffectItem> WITHERED_BRAIN = ITEMS.registerItem("withered_brain", (properties) -> new EdibleEffectItem(properties.stacksTo(1).food(GaiaFoods.WITHERED_BRAIN, GaiaFoods.WITHERED_BRAIN_CONSUMABLE)));
 
 	public static final DeferredItem<ShieldItem> STONE_SHIELD = ITEMS.registerItem("stone_shield", (properties) -> new ShieldItem(properties.rarity(Rarity.UNCOMMON).durability(150)
-			.component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).equippableUnswappable(EquipmentSlot.OFFHAND).repairable(Tags.Items.COBBLESTONES).delayedComponent(
+			.component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).equippableUnswappable(EquipmentSlot.OFFHAND).repairable(Tags.BlockItems.COBBLESTONES.item()).delayedComponent(
 					DataComponents.BLOCKS_ATTACKS,
 					context -> new BlocksAttacks(
 							0.25F,

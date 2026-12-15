@@ -8,7 +8,7 @@
           "name": "grimoireofgaia:spawn_slime_girl"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "grimoireofgaia:entities/slime_girl"

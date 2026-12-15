@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:golden_apple_pie"
+        "recipes": "grimoireofgaia:golden_apple_pie"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -105,6 +105,6 @@ public class SummonStaffItem extends Item {
 
 	@Override
 	public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
-		return enchantment != Enchantments.MENDING && super.isPrimaryItemFor(stack, enchantment);
+		return !enchantment.is(Enchantments.MENDING) && super.isPrimaryItemFor(stack, enchantment);
 	}
 }

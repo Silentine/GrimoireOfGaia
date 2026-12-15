@@ -36,11 +36,10 @@ public class CobblestoneGolemRenderer extends MobRenderer<CobblestoneGolem, Cobb
 	@Override
 	protected void setupRotations(CobblestoneGolemRenderState state, PoseStack poseStack, float bodyRot, float entityScale) {
 		super.setupRotations(state, poseStack, bodyRot, entityScale);
-		if (!((double) state.walkAnimationSpeed < 0.01D)) {
-			float f = 13.0F;
-			float f1 = state.walkAnimationPos - state.walkAnimationSpeed * (1.0F - state.partialTick) + 6.0F;
-			float f2 = (Math.abs(f1 % f - 6.5F) - 3.25F) / 3.25F;
-			poseStack.mulPose(Axis.ZP.rotationDegrees(6.5F * f2));
+		if (!(state.walkAnimationSpeed < 0.01)) {
+			float wp = state.walkAnimationPos + 6.0F;
+			float triangleWave = (Math.abs(wp % 13.0F - 6.5F) - 3.25F) / 3.25F;
+			poseStack.rotateDegrees(Axis.ZP, 6.5F * triangleWave);
 		}
 	}
 

@@ -69,7 +69,7 @@ public class GaiaShieldRenderer implements SpecialModelRenderer<DataComponentMap
 		boolean hasPatterns = !patterns.layers().isEmpty() || baseColor != null;
 		SpriteId base = hasPatterns ? Sheets.SHIELD_BASE : usedTexture;
 		submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, lightCoords, overlayCoords, -1,
-				base, this.sprites, outlineColor, null);
+				base, this.sprites, outlineColor);
 		if (hasPatterns) {
 			BannerRenderer.submitPatterns(
 					this.sprites,
@@ -81,14 +81,13 @@ public class GaiaShieldRenderer implements SpecialModelRenderer<DataComponentMap
 					Unit.INSTANCE,
 					false,
 					Objects.requireNonNullElse(baseColor, DyeColor.WHITE),
-					patterns,
-					null
+					patterns
 			);
 		}
 
 		if (hasFoil) {
 			submitNodeCollector.submitModel(
-					this.model, Unit.INSTANCE, poseStack, RenderTypes.entityGlint(), lightCoords, overlayCoords, -1, this.sprites.get(base), 0, null
+					this.model, Unit.INSTANCE, poseStack, RenderTypes.patternedShieldGlint(), lightCoords, overlayCoords, -1, this.sprites.get(base), 0
 			);
 		}
 	}

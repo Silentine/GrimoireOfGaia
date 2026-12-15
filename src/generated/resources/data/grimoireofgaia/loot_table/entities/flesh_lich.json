@@ -6,63 +6,59 @@
         {
           "type": "minecraft:tag",
           "expand": true,
-          "functions": [
+          "items": "#c:gems/lapis",
+          "modifier": [
             {
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
+                "max": 2,
+                "min": 0
+              }
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1.0,
                 "min": 0.0
               },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "c:gems/lapis"
+          ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
         {
           "type": "minecraft:tag",
           "expand": true,
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
+          "items": "#c:nuggets/gold",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 3,
+              "min": 0
             }
-          ],
-          "name": "c:nuggets/gold"
+          }
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.035,
-            "per_level_above_first": 0.01
-          },
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.025
-        }
-      ],
+      "condition": {
+        "type": "minecraft:random_chance_with_enchanted_bonus",
+        "enchanted_chance": {
+          "type": "minecraft:linear",
+          "base": 0.035,
+          "per_level_above_first": 0.01
+        },
+        "enchantment": "minecraft:looting",
+        "unenchanted_chance": 0.025
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -71,31 +67,29 @@
         {
           "type": "minecraft:tag",
           "expand": true,
-          "name": "c:storage_blocks/lapis"
+          "items": "#c:storage_blocks/lapis"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance_with_enchanted_bonus",
-              "enchanted_chance": {
-                "type": "minecraft:linear",
-                "base": 0.035,
-                "per_level_above_first": 0.01
-              },
-              "enchantment": "minecraft:looting",
-              "unenchanted_chance": 0.025
-            }
-          ],
+          "condition": {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.035,
+              "per_level_above_first": 0.01
+            },
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.025
+          },
           "name": "minecraft:zombie_head"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "grimoireofgaia:entities/flesh_lich"

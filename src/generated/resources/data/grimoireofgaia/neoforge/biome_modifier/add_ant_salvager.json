@@ -5,8 +5,11 @@
   ],
   "spawners": {
     "type": "grimoireofgaia:ant_salvager",
-    "maxCount": 5,
-    "minCount": 2,
+    "count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 5,
+      "min_inclusive": 2
+    },
     "weight": 20
   },
   "whitelist": [

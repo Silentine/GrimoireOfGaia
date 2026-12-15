@@ -34,7 +34,7 @@ public class SludgeHairLayer extends RenderLayer<SludgeGirlRenderState, SludgeGi
 			if (appearsGlowingWithInvisibility) {
 				submitNodeCollector.order(1)
 						.submitModel(
-								this.model, state, poseStack, RenderTypes.outline(this.getTextureLocation(state)), lightCoords, overlayCoords, state.outlineColor, null
+								this.model, state, poseStack, RenderTypes.outline(this.getTextureLocation(state)), lightCoords, overlayCoords, state.outlineColor
 						);
 			} else {
 				submitNodeCollector.order(1)
@@ -45,8 +45,7 @@ public class SludgeHairLayer extends RenderLayer<SludgeGirlRenderState, SludgeGi
 								RenderTypes.entityTranslucent(this.getTextureLocation(state)),
 								lightCoords,
 								overlayCoords,
-								state.outlineColor,
-								null
+								state.outlineColor
 						);
 			}
 		}

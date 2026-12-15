@@ -5,8 +5,11 @@
   ],
   "spawners": {
     "type": "grimoireofgaia:nine_tails",
-    "maxCount": 4,
-    "minCount": 2,
+    "count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 4,
+      "min_inclusive": 2
+    },
     "weight": 40
   },
   "whitelist": [

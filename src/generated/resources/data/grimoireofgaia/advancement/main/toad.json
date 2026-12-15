@@ -3,15 +3,13 @@
   "criteria": {
     "kill": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "grimoireofgaia:toad"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "grimoireofgaia:toad"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

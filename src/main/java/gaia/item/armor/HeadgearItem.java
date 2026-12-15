@@ -12,25 +12,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
 public class HeadgearItem extends Item {
 
 	public HeadgearItem(Properties properties) {
-		super(properties);
+		super(properties.equippable(EquipmentSlot.HEAD));
 	}
 
 	@Override
 	public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
 		builder.accept(Component.translatable("text.grimoireofgaia.headgear.tag").withStyle(ChatFormatting.YELLOW));
-	}
-
-	@Nullable
-	@Override
-	public EquipmentSlot getEquipmentSlot(ItemStack stack) {
-		return EquipmentSlot.HEAD;
 	}
 
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {

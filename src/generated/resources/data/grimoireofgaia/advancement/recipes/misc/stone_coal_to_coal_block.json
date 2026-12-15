@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:stone_coal_to_coal_block"
+        "recipes": "grimoireofgaia:stone_coal_to_coal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

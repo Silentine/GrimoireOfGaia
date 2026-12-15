@@ -26,8 +26,8 @@ public class SlimeItemLayer extends RenderLayer<GelatinousSlimeRenderState, Gela
 
 				this.getParentModel().translateToHand(state, HumanoidArm.LEFT, poseStack);
 
-				poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-				poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+				poseStack.rotateDegrees(Axis.XP, -90.0F);
+				poseStack.rotateDegrees(Axis.YP, 180.0F);
 				poseStack.translate((double) ((float) (-1) / 16.0F), 0.125D, -0.625D);
 
 				stackRenderState.submit(poseStack, submitNodeCollector, state.lightCoords,

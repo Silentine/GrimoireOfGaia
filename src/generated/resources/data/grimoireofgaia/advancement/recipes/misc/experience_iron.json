@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:experience_iron"
+        "recipes": "grimoireofgaia:experience_iron"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

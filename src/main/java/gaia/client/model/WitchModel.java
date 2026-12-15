@@ -237,7 +237,7 @@ public class WitchModel extends EntityModel<WitchRenderState> implements HeadedM
 			rightarm.zRot = 0.0F;
 			leftarm.zRot = 0.0F;
 
-			if (state.attackTime > 0.0F) {
+			if (state.swingAnimation > 0.0F) {
 				holdingMelee(state);
 			}
 
@@ -272,16 +272,16 @@ public class WitchModel extends EntityModel<WitchRenderState> implements HeadedM
 		float f6;
 		float f7;
 
-		f6 = 1.0F - state.attackTime;
+		f6 = 1.0F - state.swingAnimation;
 		f6 *= f6;
 		f6 *= f6;
 		f6 = 1.0F - f6;
 		f7 = Mth.sin(f6 * (float) Math.PI);
-		float f8 = Mth.sin(state.attackTime * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
+		float f8 = Mth.sin(state.swingAnimation * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
 
 		rightarm.xRot = (float) ((double) rightarm.xRot - ((double) f7 * 1.2D + (double) f8));
 		rightarm.xRot += (bodytop.yRot * 2.0F);
-		rightarm.zRot = (Mth.sin(state.attackTime * (float) Math.PI) * -0.4F);
+		rightarm.zRot = (Mth.sin(state.swingAnimation * (float) Math.PI) * -0.4F);
 	}
 
 
@@ -297,7 +297,7 @@ public class WitchModel extends EntityModel<WitchRenderState> implements HeadedM
 	@Override
 	public void translateToHand(EntityRenderState state, HumanoidArm arm, PoseStack poseStack) {
 		poseStack.translate(0, 0.5, 0.25);
-		poseStack.mulPose(Axis.XP.rotation(this.xRot));
+		poseStack.rotate(Axis.XP, this.xRot);
 		poseStack.translate(0, -this.offset * 0.0725F, 0);
 		getArm(arm).translateAndRotate(poseStack);
 	}

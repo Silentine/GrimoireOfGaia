@@ -31,7 +31,7 @@ public class GelatinousSlimeLayer extends RenderLayer<GelatinousSlimeRenderState
 			if (appearsGlowingWithInvisibility) {
 				submitNodeCollector.order(1)
 						.submitModel(
-								this.model, state, poseStack, RenderTypes.outline(SLIME_LAYER_LOCATION), lightCoords, overlayCoords, state.outlineColor, null
+								this.model, state, poseStack, RenderTypes.outline(SLIME_LAYER_LOCATION), lightCoords, overlayCoords, state.outlineColor
 						);
 			} else {
 				submitNodeCollector.order(1)
@@ -42,8 +42,7 @@ public class GelatinousSlimeLayer extends RenderLayer<GelatinousSlimeRenderState
 								RenderTypes.entityTranslucent(SLIME_LAYER_LOCATION),
 								lightCoords,
 								overlayCoords,
-								state.outlineColor,
-								null
+								state.outlineColor
 						);
 			}
 		}

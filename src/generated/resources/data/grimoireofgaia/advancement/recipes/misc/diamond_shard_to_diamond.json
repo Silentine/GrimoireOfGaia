@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:diamond_shard_to_diamond"
+        "recipes": "grimoireofgaia:diamond_shard_to_diamond"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

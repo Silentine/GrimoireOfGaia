@@ -3,8 +3,11 @@
   "blacklist": [],
   "spawners": {
     "type": "grimoireofgaia:goblin",
-    "maxCount": 6,
-    "minCount": 2,
+    "count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 6,
+      "min_inclusive": 2
+    },
     "weight": 30
   },
   "whitelist": [

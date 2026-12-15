@@ -130,7 +130,7 @@ public class CyclopsModel extends EntityModel<CyclopsRenderState> implements Hea
 			rightarm.zRot = 0.0F;
 			leftarm.zRot = 0.0F;
 
-			if (state.attackTime > 0.0F) {
+			if (state.swingAnimation > 0.0F) {
 				holdingMelee(state);
 			}
 
@@ -164,22 +164,22 @@ public class CyclopsModel extends EntityModel<CyclopsRenderState> implements Hea
 		float f6;
 		float f7;
 
-		f6 = 1.0F - state.attackTime;
+		f6 = 1.0F - state.swingAnimation;
 		f6 *= f6;
 		f6 *= f6;
 		f6 = 1.0F - f6;
 		f7 = Mth.sin(f6 * (float) Math.PI);
-		float f8 = Mth.sin(state.attackTime * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
+		float f8 = Mth.sin(state.swingAnimation * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
 
 		// right arm
 		rightarm.xRot = (float) ((double) rightarm.xRot - ((double) f7 * 1.2D + (double) f8));
 		rightarm.yRot += (bodytop.yRot * 2.0F);
-		rightarm.zRot = (Mth.sin(state.attackTime * (float) Math.PI) * -0.4F);
+		rightarm.zRot = (Mth.sin(state.swingAnimation * (float) Math.PI) * -0.4F);
 
 		// left arm
 		leftarm.xRot = (float) ((double) leftarm.xRot - ((double) f7 * 1.2D + (double) f8));
 		leftarm.yRot += (bodytop.yRot * 2.0F);
-		leftarm.zRot -= (Mth.sin(state.attackTime * (float) Math.PI) * -0.4F);
+		leftarm.zRot -= (Mth.sin(state.swingAnimation * (float) Math.PI) * -0.4F);
 	}
 
 	private void animationBuff() {

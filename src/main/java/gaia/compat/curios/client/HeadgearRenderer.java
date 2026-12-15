@@ -42,7 +42,7 @@ public class HeadgearRenderer implements ICurioRenderer {
 			headedModel.getHead().translateAndRotate(poseStack);
 
 			poseStack.translate(0.0D, -0.25D, 0.0D);
-			poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+			poseStack.rotateDegrees(Axis.YP, 180.0F);
 			poseStack.scale(0.625F, -0.625F, -0.625F);
 
 			headItem.submit(poseStack, submitNodeCollector, lightCoords, OverlayTexture.NO_OVERLAY, -1);

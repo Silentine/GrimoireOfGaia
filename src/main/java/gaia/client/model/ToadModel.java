@@ -103,7 +103,7 @@ public class ToadModel extends EntityModel<ToadRenderState> implements HeadedMod
 
 		headeyes.visible = state.ageInTicks % 60 == 0 && state.walkAnimationSpeed <= 0.1F;
 
-		if (state.attackTime > 0.0F) {
+		if (state.swingAnimation > 0.0F) {
 			holdingMelee(state);
 		}
 
@@ -129,12 +129,12 @@ public class ToadModel extends EntityModel<ToadRenderState> implements HeadedMod
 		float f6;
 		float f7;
 
-		f6 = 1.0F - state.attackTime;
+		f6 = 1.0F - state.swingAnimation;
 		f6 *= f6;
 		f6 *= f6;
 		f6 = 1.0F - f6;
 		f7 = Mth.sin(f6 * (float) Math.PI);
-		float f8 = Mth.sin(state.attackTime * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
+		float f8 = Mth.sin(state.swingAnimation * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
 
 		head.xRot -= (float) ((double) head.xRot - ((double) f7 * 1.2D + (double) f8));
 	}

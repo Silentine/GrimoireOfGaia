@@ -8,7 +8,7 @@
           "name": "grimoireofgaia:spawn_creeper_girl"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "grimoireofgaia:entities/creeper_girl"

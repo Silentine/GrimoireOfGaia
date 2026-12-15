@@ -4,8 +4,8 @@ import com.mojang.serialization.MapCodec;
 import gaia.registry.GaiaModifiers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.util.random.Weighted;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -24,14 +24,14 @@ public record AddGaiaSpawnModifier(List<HolderSet<Biome>> biomes,
 	}
 
 	@Override
-	public void modify(Holder<Biome> biome, Phase phase, Builder builder) {
+	public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, Builder builder) {
 		if (phase == Phase.ADD) {
 			MobSpawnSettingsBuilder spawns = builder.getMobSpawnSettings();
 			if (biomes.stream().allMatch(biomeSet -> biomeSet.contains(biome)) &&
 					(biomeBlacklist.isEmpty() || !biomeBlacklist.isEmpty() && biomeBlacklist.stream().noneMatch(biomeSet -> biomeSet.contains(biome)))) {
 				for (Weighted<SpawnerData> spawner : this.spawners) {
 //					GrimoireOfGaia.LOGGER.error("Adding {} to {}", ForgeRegistries.ENTITY_TYPES.getKey(spawner.type), biome.unwrapKey().get().location());
-					spawns.addSpawn(MobCategory.MONSTER, spawner.weight(), spawner.value());
+					spawns.addSpawn(spawner.value().type(), spawner.weight(), spawner.value().count());
 				}
 			}
 		}

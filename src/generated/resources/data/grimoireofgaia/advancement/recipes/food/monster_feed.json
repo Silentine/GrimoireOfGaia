@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:monster_feed"
+        "recipes": "grimoireofgaia:monster_feed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

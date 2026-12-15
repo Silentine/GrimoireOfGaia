@@ -31,7 +31,7 @@ public class SlimeGirlHairLayer extends RenderLayer<SlimeGirlRenderState, SlimeG
 			if (appearsGlowingWithInvisibility) {
 				submitNodeCollector.order(1)
 						.submitModel(
-								this.model, state, poseStack, RenderTypes.outline(HAIR_LOCATION), lightCoords, overlayCoords, state.outlineColor, null
+								this.model, state, poseStack, RenderTypes.outline(HAIR_LOCATION), lightCoords, overlayCoords, state.outlineColor
 						);
 			} else {
 				submitNodeCollector.order(1)
@@ -42,8 +42,7 @@ public class SlimeGirlHairLayer extends RenderLayer<SlimeGirlRenderState, SlimeG
 								RenderTypes.entityTranslucent(HAIR_LOCATION),
 								lightCoords,
 								overlayCoords,
-								state.outlineColor,
-								null
+								state.outlineColor
 						);
 			}
 		}

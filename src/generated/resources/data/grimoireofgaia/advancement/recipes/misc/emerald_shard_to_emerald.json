@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "grimoireofgaia:emerald_shard_to_emerald"
+        "recipes": "grimoireofgaia:emerald_shard_to_emerald"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
